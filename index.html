@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Scrap Buyer</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #0f172a;
+}
+
+.header {
+  padding: 25px 15px;
+  color: #fff;
+  background: linear-gradient(135deg, #065f46, #10b981);
+  border-bottom-left-radius: 25px;
+  border-bottom-right-radius: 25px;
+}
+
+.header h1 { margin: 0; font-size: 26px; }
+.header p { margin-top: 6px; font-size: 13px; opacity: 0.95; }
+
+.container { padding: 15px; margin-top: -15px; }
+
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+h2 { margin-top: 0; font-size: 18px; }
+
+.badge {
+  background: #d1fae5;
+  color: #065f46;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+label { font-size: 13px; margin-top: 10px; display: block; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  background: #f9fafb;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #065f46, #10b981);
+  color: #fff;
+  font-size: 15px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.quick-actions { display: flex; gap: 10px; }
+.quick-actions button { flex: 1; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tag {
+  background: #ecfdf5;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.choice {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f0fdf4;
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid #d1fae5;
+}
+
+.choice.active {
+  background: #10b981;
+  color: #fff;
+}
+
+.price-box {
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.floating-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  color: white;
+  padding: 14px 16px;
+  border-radius: 50px;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>♻️ Mohamed Scrap Buyer</h1>
+  <p>Sango Ota • Ijoko • Gasline</p>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🚚 What Are You Selling?</h2>
+    <div class="badge">Tap options → send instantly on WhatsApp</div>
+
+    <div class="choice-grid" id="materialChoices">
+      <div class="choice" onclick="selectMaterial(this,'Iron')">🔩 Iron</div>
+      <div class="choice" onclick="selectMaterial(this,'Electronics')">📺 Electronics</div>
+      <div class="choice" onclick="selectMaterial(this,'Tools')">🛠 Tools</div>
+      <div class="choice" onclick="selectMaterial(this,'Condemned')">🏭 Condemned</div>
+    </div>
+
+    <label>Estimated Weight (kg)</label>
+    <input id="kg" type="number" placeholder="e.g 50" oninput="estimatePrice()">
+
+    <div class="price-box" id="priceBox">₦0 Estimated</div>
+
+    <label>Pick Location</label>
+    <input id="location" type="text" placeholder="Enter your area">
+
+    <div class="tags">
+      <div class="tag" onclick="setLocation('Sango Ota')">Sango</div>
+      <div class="tag" onclick="setLocation('Ijoko')">Ijoko</div>
+      <div class="tag" onclick="setLocation('Gasline')">Gasline</div>
+    </div>
+
+    <label>Optional Note</label>
+    <textarea id="desc" rows="2" placeholder="Generator, wires, AC..."></textarea>
+
+    <button onclick="sendWhatsApp()">⚡ Get Buyer Now</button>
+  </div>
+
+  <div class="card">
+    <h2>💰 Prices Today</h2>
+    <ul>
+      <li>Iron: ₦300 - ₦500/kg</li>
+      <li>Electronics: ₦200 - ₦800/kg</li>
+      <li>Tools: ₦400+/kg</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>📞 Contact</h2>
+    <div class="quick-actions">
+      <button onclick="callNow()">Call</button>
+      <button onclick="whatsapp()">WhatsApp</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="floating-btn" onclick="callNow()">📞 Call</div>
+
+<div class="footer">
+  © 2026 Mohamed Scrap Buyer • Ogun State
+</div>
+
+<script>
+let selectedMaterial = "";
+
+function selectMaterial(el, material) {
+  document.querySelectorAll('.choice').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedMaterial = material;
+  estimatePrice();
+}
+
+function callNow() {
+  window.location.href = "tel:09017794704";
+}
+
+function whatsapp() {
+  window.location.href = "tel:09017794704";
+}
+
+function setLocation(loc) {
+  document.getElementById("location").value = loc;
+}
+
+function estimatePrice() {
+  let kg = document.getElementById("kg").value;
+
+  let rate = 0;
+  if(selectedMaterial === "Iron") rate = 400;
+  if(selectedMaterial === "Electronics") rate = 500;
+  if(selectedMaterial === "Tools") rate = 600;
+  if(selectedMaterial === "Condemned") rate = 300;
+
+  let price = kg * rate || 0;
+  document.getElementById("priceBox").innerText = "₦" + price.toLocaleString() + " Estimated";
+}
+
+function sendWhatsApp() {
+  let kg = document.getElementById("kg").value;
+  let location = document.getElementById("location").value;
+  let desc = document.getElementById("desc").value;
+
+  let msg = `Hello, I want to sell scrap:%0AMaterial: ${selectedMaterial}%0AWeight: ${kg}kg%0ALocation: ${location}%0ANote: ${desc}`;
+
+  window.location.href = "tel:09017794704";
+}
+</script>
+
+</body>
+</html>
